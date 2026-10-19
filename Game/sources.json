@@ -1,0 +1,39 @@
+{
+  "upstream_commit": "7c782352439ce9ccaba53519ec816f82f52b6285",
+  "behavior": "domain",
+  "input_rules": 258,
+  "effective_rules": 256,
+  "sources": [
+    {
+      "name": "ea",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/7c782352439ce9ccaba53519ec816f82f52b6285/geo/geosite/ea.list",
+      "sha256": "85477f32ca5d8695713f4982b010f66b701367617541a8592306eefe84d8c40a",
+      "selected_rules": 165
+    },
+    {
+      "name": "ubisoft",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/7c782352439ce9ccaba53519ec816f82f52b6285/geo/geosite/ubisoft.list",
+      "sha256": "2a194ee75bd0065ce9343ec49184aa0f3f745d92939b2a55f33a23c7018215d2",
+      "selected_rules": 31
+    },
+    {
+      "name": "rockstar",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/7c782352439ce9ccaba53519ec816f82f52b6285/geo/geosite/rockstar.list",
+      "sha256": "dd9b607a2b8f63377eb8d24527770c8b0d42845211349831a04491f08885dbfa",
+      "selected_rules": 7
+    },
+    {
+      "name": "activision-blizzard",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/7c782352439ce9ccaba53519ec816f82f52b6285/geo/geosite/activision-blizzard.list",
+      "sha256": "38a9fe493837b936931610b6a328cbdf36489302165eb7e05a91b6f5bf38f95c",
+      "selected_rules": 52
+    },
+    {
+      "name": "category-game-accelerator-cn",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/7c782352439ce9ccaba53519ec816f82f52b6285/geo/geosite/category-game-accelerator-cn.list",
+      "sha256": "b92efa05976e5f36e41c57048e92215ffee46cd356e3e1188a0e25fa6f72b241",
+      "selected_rules": 3
+    }
+  ],
+  "mrs_sha256": "64d5c4573421b08929468ef33ff66b5b76e4b0c65faf779ebf9f5ab795f9358a"
+}
