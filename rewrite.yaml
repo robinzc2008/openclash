@@ -191,6 +191,7 @@ rules:
   - RULE-SET,private_ip,直连
   - RULE-SET,private_domain,直连
   - DOMAIN-SUFFIX,steamcommunity.com,🧩 Steam 社区
+  - DOMAIN,community.fastly.steamstatic.com,🧩 Steam 社区
   - DOMAIN-SUFFIX,steamusercontent.com,🧩 Steam 社区
   - DOMAIN-SUFFIX,steamcommunity-a.akamaihd.net,🧩 Steam 社区
   - DOMAIN-SUFFIX,steamusercontent-a.akamaihd.net,🧩 Steam 社区
