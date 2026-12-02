@@ -80,7 +80,7 @@ dns:
 # 4. 保存并更新 Sparkle 覆写，在「🛫 AI 入口机场」选择可连接 ISP 的机场节点。
 # 后续换 ISP：只更新本维护区 ISP 模板的地址、端口、认证；保留节点名称和 dialer-proxy。
 # 停用链式：恢复 ai_group 的「原候选备份」，并将 udp_guard 的 REJECT 改回 🤖 AI。
-# 原候选备份：[直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]
+# 原候选备份：[直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]
 #
 # 凭据注意：本仓库公开，不要把真实 username/password 提交到 GitHub！
 # 推荐：公共文件只切换 ai_group；将 ISP 模板复制到 Sparkle 本地私有 YAML 覆写的
@@ -102,7 +102,7 @@ ai-anchor:
     name: "🤖 AI"
     type: select
     # ISP 准备好后只将这一行改为：proxies: [AI-ISP出口]
-    proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]
+    proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]
 # 追加基础节点；ISP 模板与 AI 设置放在同一维护区，保持固定名称即可。
 +proxies:
   - { name: 直连, type: direct }
@@ -120,53 +120,60 @@ ai-anchor:
 # ========== AI 链式维护区 END ==========
 
 # ========== 追加策略组（全部，Clash Party 写法） ==========
+# 常用组测试间隔 120 秒，其余组 300 秒。空组由拒绝出站处理。
+health-check: &auto_test
+  type: url-test
+  include-all: true
+  exclude-filter: '^(?:直连|拒绝|DIRECT|REJECT|REJECT-DROP|COMPATIBLE|PASS|AI-ISP出口)$'
+  empty-fallback: 拒绝
+  url: https://www.gstatic.com/generate_204
+  expected-status: '204'
+  timeout: 5000
+  lazy: true
+  tolerance: 50
+
 +proxy-groups:
-  - {name: 🚀 默认代理, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 🕹️ Steam, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🚀 默认代理, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🕹️ Steam, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
   # Game 默认直连，配合雷神；需要临时代理时也可手动切换。
-  - {name: 🎮 Game, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 📹 YouTube, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 🍀 Google, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🎮 Game, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 📹 YouTube, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🍀 Google, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
   - *ai_group
-  - {name: 👨🏿‍💻 GitHub, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 🐬 OneDrive, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 🪟 Microsoft, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 🎵 TikTok, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 📲 Telegram, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 🎥 NETFLIX, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 💶 PayPal, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
-  - {name: 🐟 漏网之鱼, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 俄罗斯-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 👨🏿‍💻 GitHub, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🐬 OneDrive, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🪟 Microsoft, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🎵 TikTok, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 📲 Telegram, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🎥 NETFLIX, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 💶 PayPal, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
+  - {name: 🐟 漏网之鱼, type: select, proxies: [直连, 👆 手动选择节点, 🚊 IEPL专线, ♻️ 香港-自动, ♻️ 日本-自动, ♻️ 台湾-自动, ♻️ 新加坡-自动, ♻️ 韩国-自动, ♻️ 美国-自动, ♻️ 台日新韩澳-自动, ♻️ 港台日新韩澳-自动, ♻️ 东南亚-自动, ♻️ 澳洲-自动, ♻️ 欧洲-自动, ♻️ 中东-自动, ♻️ 拉丁美洲-自动, 🌐 所有-自动]}
 
   # 手动/专线
   - {name: 👆 手动选择节点, type: select, exclude-filter: *ai_exclude_isp, include-all: true}
-  - {name: 🚊 IEPL专线, type: select, exclude-filter: *ai_exclude_isp, include-all: true, filter: "IEPL"}
+  - {name: 🚊 IEPL专线, type: select, exclude-filter: *ai_exclude_isp, include-all: true, filter: "(?i)IEPL|IPLC|专线|專線"}
 
   # 各地区自动
-  - {name: ♻️ 香港-自动,        type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 60,  filter: "香港-"}
-  - {name: ♻️ 日本-自动,        type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 60,  filter: "日本-"}
-  - {name: ♻️ 台湾-自动,        type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 60,  filter: "台湾-"}
-  - {name: ♻️ 新加坡-自动,      type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 60,  filter: "新加坡-"}
-  - {name: ♻️ 韩国-自动,        type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 60,  filter: "韩国-"}
-  - {name: ♻️ 美国-自动,        type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 60,  filter: "美国-"}
-  - {name: ♻️ 俄罗斯-自动,      type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 300, filter: "俄罗斯-"}
+  - {name: ♻️ 香港-自动,        <<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:香港)-"}
+  - {name: ♻️ 日本-自动,        <<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:日本)-"}
+  - {name: ♻️ 台湾-自动,        <<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:台湾)-"}
+  - {name: ♻️ 新加坡-自动,      <<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:新加坡)-"}
+  - {name: ♻️ 韩国-自动,        <<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:韩国)-"}
+  - {name: ♻️ 美国-自动,        <<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:美国)-"}
 
-  - {name: ♻️ 台日新韩澳-自动,  type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 60,  filter: "台湾-|日本-|新加坡-|韩国-|澳-"}
-  - {name: ♻️ 港台日新韩澳-自动,type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 60,  filter: "香港-|台湾-|日本-|新加坡-|韩国-|澳洲-"}
+  - {name: ♻️ 台日新韩澳-自动,  <<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:台湾|日本|新加坡|韩国|澳门)-"}
+  - {name: ♻️ 港台日新韩澳-自动,<<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:香港|台湾|日本|新加坡|韩国|澳门)-"}
 
-  - {name: ♻️ 东南亚-自动,      type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 100, filter: "新加坡-|越南-|泰国-|菲律宾-|马来西亚-|印度尼西亚-"}
-  - {name: ♻️ 澳洲-自动,        type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 300, filter: "澳洲-"}
+  - {name: ♻️ 东南亚-自动,      <<: *auto_test, interval: 120, filter: "^(?:[^ ]+ )?(?:新加坡|越南|泰国|菲律宾|马来西亚|印度尼西亚)-"}
+  - {name: ♻️ 澳洲-自动,        <<: *auto_test, interval: 300, filter: "^(?:[^ ]+ )?(?:澳洲)-"}
 
-  - {name: ♻️ 欧洲-自动,        type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 300, filter: "德国-|英国-|法国-|意大利-|挪威-"}
-  - {name: ♻️ 中东-自动,        type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 300, filter: "土耳其-|阿联酋-|尼日利亚-"}
-  - {name: ♻️ 拉丁美洲-自动,    type: url-test, exclude-filter: *ai_exclude_isp, include-all: true, tolerance: 20, interval: 300, filter: "巴西-|阿根廷-"}
+  - {name: ♻️ 欧洲-自动,        <<: *auto_test, interval: 300, filter: "^(?:[^ ]+ )?(?:德国|英国|法国|意大利|挪威)-"}
+  - {name: ♻️ 中东-自动,        <<: *auto_test, interval: 300, filter: "^(?:[^ ]+ )?(?:土耳其|阿联酋|尼日利亚)-"}
+  - {name: ♻️ 拉丁美洲-自动,    <<: *auto_test, interval: 300, filter: "^(?:[^ ]+ )?(?:巴西|阿根廷)-"}
 
   - name: 🌐 所有-自动
-    type: url-test
-    exclude-filter: *ai_exclude_isp
-    include-all: true
-    tolerance: 20
+    <<: *auto_test
     interval: 300
-    filter: "^(?!.*(直连|DIRECT|REJECT|拒绝)).*$"
 
 # ========== 规则 & 规则集 ==========
 rules:
